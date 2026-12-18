@@ -31,7 +31,6 @@ dnf install \
   libreoffice-gtk3 \
   tkdnd \
   fastfetch \
-  git \
   @development-tools
   --setopt=install_weak_deps=False
   
