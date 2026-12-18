@@ -35,7 +35,6 @@ dnf install \
   libreoffice \
   libreoffice-kf6 \
   fastfetch \
-  git \
   --setopt=install_weak_deps=False
   
 systemctl enable sddm.service
