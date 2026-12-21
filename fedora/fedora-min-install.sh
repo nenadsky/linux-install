@@ -44,8 +44,6 @@ case "$DE_CHOICE" in
             xdg-desktop-portal-gtk
             xdg-user-dirs-gtk
             adwaita-icon-theme
-            gnome-themes-extra
-            cantarell-fonts
             gnome-calculator
             gnome-disk-utility
             gnome-system-monitor
@@ -116,7 +114,6 @@ COMMON_PKGS=(
     mesa-dri-drivers
     mesa-libEGL
     mesa-libGLES
-    dbus-broker
     pipewire
     pipewire-pulseaudio
     pipewire-alsa
@@ -125,7 +122,6 @@ COMMON_PKGS=(
     dejavu-sans-fonts
     firefox
     fuse
-    bash-completion
     htop
     dnf-plugins-core
     libreoffice
