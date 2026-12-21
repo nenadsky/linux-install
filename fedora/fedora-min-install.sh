@@ -46,6 +46,16 @@ case "$DE_CHOICE" in
             adwaita-icon-theme
             gnome-themes-extra
             cantarell-fonts
+            gnome-calculator
+            gnome-disk-utility
+            gnome-system-monitor
+            gnome-software
+            gnome-tweaks
+            evince
+            eog
+            eog-plugins
+            gedit
+            file-roller
         )
         ;;
     2)
@@ -68,6 +78,20 @@ case "$DE_CHOICE" in
             konsole
             dolphin
             kio-extras
+            plasma-discover
+            plasma-discover-notifier
+            plasma-discover-packagekit
+            plasma-discover-flatpak 
+            plasma-systemmonitor
+            kde-partitionmanager
+            kde-print-manager
+            dolphin
+            konsole
+            okular
+            gwenview
+            spectacle
+            kate
+            ark
         )
         ;;
     0)
@@ -90,6 +114,8 @@ dnf install -y --setopt=install_weak_deps=False dnf5-plugins
 COMMON_PKGS=(
     xdg-user-dirs
     mesa-dri-drivers
+    mesa-libEGL
+    mesa-libGLES
     dbus-broker
     pipewire
     pipewire-pulseaudio
@@ -97,6 +123,17 @@ COMMON_PKGS=(
     wireplumber
     google-noto-sans-fonts
     dejavu-sans-fonts
+    firefox
+    fuse
+    bash-completion
+    htop
+    dnf-plugins-core
+    libreoffice
+    libreoffice-gtk3
+    tkdnd
+    fastfetch
+    cups
+    @development-tools
 )
 
 # 4. Automatic environment detection (Virtual Machine vs Physical Hardware)
