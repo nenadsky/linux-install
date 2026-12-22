@@ -18,7 +18,7 @@ Watch the step-by-step installation walkthrough demonstrating the minimal Fedora
 
 * **Fedora Everything ISO:** Download the net-install image from the [Fedora Everything page](https://fedoraproject.org/misc/).
 
-* **Boot Media:** Create a bootable USB drive following the official [Preparing Boot Media]([https://docs.fedoraproject.org/en-US/fedora/latest/preparing-boot-media/#sect-preparing-obtaining-images](https://docs.fedoraproject.org/en-US/quick-docs/creating-and-using-a-live-installation-image/#_restoring_the_usb_flash_drive)) guide.
+* **Boot Media:** Create a bootable USB drive following the official [Preparing Boot Media](https://docs.fedoraproject.org/en-US/quick-docs/creating-and-using-a-live-installation-image/#_restoring_the_usb_flash_drive) guide.
 
 * **Repository:** [nenadsky/linux-install (Fedora)](https://github.com/nenadsky/linux-install/tree/main/fedora)
 
