@@ -11,7 +11,7 @@ If you are installing Fedora Linux on a physical machine, ensure that all import
 
 Watch the step-by-step installation walkthrough demonstrating the minimal Fedora setup and desktop installation process:
 
-[<img src="https://img.youtube.com/vi/Bxa8b8QSBVU/hqdefault.jpg" width="600" height="300"
+[<img src="https://img.youtube.com/vi/Bxa8b8QSBVU/hqdefault.jpg" width="560" height="315"
 />](https://www.youtube.com/embed/Bxa8b8QSBVU)
 
 ## Resources & Requirements
