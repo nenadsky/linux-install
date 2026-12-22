@@ -1,146 +1,213 @@
-## Fedora 43 Minimal KDE Plasma / Gnome Install
-A guide to install Fedora Linux with the KDE Plasma Desktop Environment (DE) / Gnome from a minimal Fedora installation. This will allow better control over which packages are included in Fedora KDE and result in a cleaner, lighter Fedora installation than the official Fedora KDE spin offers. The guide will provide step-by-step instructions to accomplish installing the KDE DE on top of a minimal Fedora install with basic set of apps to provide basic desktop functionality. 
+## Fedora 45 Minimal KDE Plasma / GNOME Install
 
-I set out to do this as I found the official Fedora KDE spin to be bloated. I found out I was not the only person who felt this way as I found plenty of evidence online of others who felt the same about Fedora's official KDE spin / Workstation. The issue is that the Fedora KDE spin / Workstation includes many programs and packages that the majority of people do not want or use. From another perspective, people would rather have the option to install the software packages versus having them installed without choice. In my research I did not find any answers that satisfied my desire for a clean, light Fedora KDE/Gnome installation. 
+A guide and automated installation script to set up Fedora 45 Linux with either the **KDE Plasma** or **GNOME** Desktop Environment (DE) on top of a minimal Fedora installation. This gives you full control over installed packages and results in a cleaner, lighter, Wayland-native system compared to the official Fedora KDE Spin or Workstation editions.
 
-Just to be clear, this isnt an extreme take on minimalism. I am positive there are packages that can be excluded from my guide and have a machine still work. My real goal here is to avoid the trove of KDE applications included in the Fedora KDE spin and avoid having multiple packages for the same thing (like 3 text editors, 2 software centers, etc.). Ideally, I want Fedora KDE with a select few KDE applications.
+I created this guide and script because the official Fedora desktop editions include many pre-installed applications and background services that most users never need. Rather than an extreme, unusable form of minimalism, the goal here is a lean, reliable desktop foundation without redundant software (such as multiple text editors, overlapping software centers, or unused PIM suites).
 
 **Warning:**
-I will assume for the rest of this guide that Fedora Linux will be installed on a physical machine as the only OS. Be sure that if the computer was previously used, that all files and information needed has been backed up externally. If you elect to follow these directions you do so at your own risk and assume full responsibility for the outcome. It is up to you to determine if your computer is compatible with Fedora and to; properly plan for, prepare for, execute, configure post install and troubleshoot attempting to follow this guide.
+If you are installing Fedora Linux on a physical machine, ensure that all important files are backed up externally before partitioning your drives. You follow these instructions and execute the script at your own risk, assuming full responsibility for verifying hardware compatibility and troubleshooting environment-specific configurations.
 
-I am posting this as personal reference but also for others benefit in case they are also interesting in a more minimal Fedora KDE setup.
+## Video Tutorial
 
-## Resources for Installing Fedora KDE/Gnome Minimally
-* Fedora Everything ISO can be downloaded from [Fedora Everything version](https://fedoraproject.org/misc/). This is basically what some may call a net install ISO.
-* Github repo [Fedora KDE Minimal Install](https://github.com/Zer0CoolX/Fedora-KDE-Minimal-Install-Guide)
-* Githun repo [Fedora KDE/Gnome Minimal Install](https://github.com/nenadsky/linux-install/tree/main/fedora)
+Watch the step-by-step installation walkthrough demonstrating the minimal Fedora setup and desktop installation process:
 
-## Requirements for Fedora KDE/Gnome Minimal
-* Fedora Everything ISO. Made bootable via a physical disc, USB drive or via PXE. Official documentation on [Preparing Boot Media](https://docs.fedoraproject.org/en-US/fedora/latest/preparing-boot-media/#sect-preparing-obtaining-images)
-* Internet connection. The ISO above included only the packages required to run the installer. All selected packages are downloaded over the internet to install. Post minimal install, internet will be required to add the packages we need.
-* If using Wifi (see the [Wifi Networking](https://github.com/nenadsky/linux-install/tree/main/fedora#wifi-networking-support) portion of this guide):
-  * Know what make and chipset you are using.
-  * Have an external drive or USB stick handy.
-  * Place the required packages for Wiki and your Wifi card on the externla media.
-* Willingness to use the terminal to setup and configure some packages and settings.
-* Willingness to troubleshoot and work out problems you may encounter specific to your unique setup/machine/environment.
+\[!\[Fedora minimall GNOME intallation tutorial\](https://img.youtube.com/vi/[Bxa8b8QSBVU](https://youtu.be/Bxa8b8QSBVU)/0.jpg)\](https://youtu.be/Bxa8b8QSBVU?si=a1Vaqx5g6yNfGwev)
 
-## 1. Install Fedora 43 Minimal 
-In this part of the guide we are installing Fedora minimal from the boot media created as listed in the above requirements. Instead of re-writing what has already been documented, I will outline the process and provide links to official documenation. Take some liberties with your own setup depending on your wants and needs.
+## Resources & Requirements
 
-1. Boot from the installation media. [Booting the Installation](https://docs.fedoraproject.org/en-US/fedora/f30/install-guide/install/Booting_the_Installation/). Here you select the option to install Fedora
-2. Follow Fedora's installer GUI called Anaconda, which should load up after selecting to install Fedora from the previous step (this may take several minutes). A generalized guide from the official documentation [Installing in the Grpahic User Interface](https://docs.fedoraproject.org/en-US/fedora/f36/install-guide/install/Installing_Using_Anaconda/).
-3. Select your language.
+* **Fedora Everything ISO:** Download the net-install image from the [Fedora Everything page](https://fedoraproject.org/misc/).
 
-The [Installation Summary](https://docs.fedoraproject.org/en-US/fedora/f36/install-guide/install/Installing_Using_Anaconda/#sect-installation-gui-installation-summary) screen in Anaconda acts as a portal to all of the choices we need to make. Some portions of this screen take longer to load than other. What order we pick or settings in does not matter. Below I will list them in the order I typically find the options load in.
+* **Boot Media:** Create a bootable USB drive following the official [Preparing Boot Media](https://docs.fedoraproject.org/en-US/fedora/latest/preparing-boot-media/#sect-preparing-obtaining-images) guide.
 
-1. Localization heading. Adjust the options here as needed to match your date & timezone, language and keyboard setup. It is possible for some people that no changes will need to be made here.
-2. [Installation Destination](https://docs.fedoraproject.org/en-US/fedora/f36/install-guide/install/Installing_Using_Anaconda/#sect-installation-gui-storage-partitioning). It is from this section that you can partition your drive(s), set file systems, etc. If you are unsure what to select, Automatic configuration is likely the best option. If you know what you are doing and want to partition your drive a certina way, select "I will configure partitioning". Optionally, you can check the "Encrypt my data" checkbox if you want to use disk encryption. Press the "Done" button at the top left when finished.
-3. [Network & Hostname](https://docs.fedoraproject.org/en-US/fedora/f36/install-guide/install/Installing_Using_Anaconda/#sect-installation-gui-network-configuration). From here set at least one network connection up and have it be active. It is possible that one or more connections may already be connected and active. You could set the IP statically or via DHCP. Optionally, you may chose to set the hostname of the computer at this time as well. Press the "Done" button at the top left when finished.
-  * **NOTE:** If using Wifi AND a hidden SSID you may run into trouble connecting as Anaconda may not have an option to select hidden Wifi networks. If this is the case, there are 2 options to connnect to your wifi. A) Temporarily set the SSID visible, B) Pick any visible Wifi connection with some sort of protection enabled (IE: not an open network). Press "Cancel" on the password dialog. Click the "Configure" button at the bottom right. Change the name to your Wifi's hidden SSID, the password field to your Wifi password and all other settings according to those matching your Wifi network. Press "Ok". If it does not appear to work (sometimes the first attempt does not), try toggling the "switch" at the top to disable and enable Wifi. If this does not work redo the steps again but use another visible Wifi network. When it works, your SSID will be listed along with its status.
-4. [Software Selection](https://docs.fedoraproject.org/en-US/fedora/f36/install-guide/install/Installing_Using_Anaconda/#sect-installation-gui-software-selection). After the "Installation Source" loads, which may take a minute, this option is used to determine what to initially install. Select "Custom Operating System" on the left hand side and nothing on the right hand side. Press the "Done" button at the top left when finished.
-5. Click the "Begin Installation" button at the bottom right of the "Installation Summary" screen to start the install.
-6. Set the password for the root user. I recommend using something strong and unique.
-7. [Create a user](https://docs.fedoraproject.org/en-US/fedora/f36/install-guide/install/Installing_Using_Anaconda/#sect-installation-gui-create-user). This will be the user you will typically login as and use the computer as. If want this user to have sudo, check the box for "Make this user administrator". Set the password, again I recommend something strong and unique.
+* **Repository:** [nenadsky/linux-install (Fedora)](https://github.com/nenadsky/linux-install/tree/main/fedora)
 
-Progress will be shown on screen and when complete the computer will reboot and load to a text/shell login asking for username and password. I recommend using the user creation from step 7 above, assuming they had been given admin rights (sudo). You can instead use root credentials to login.
+* **Original Inspiration:** [Zer0CoolX/Fedora-KDE-Minimal-Install-Guide](https://github.com/Zer0CoolX/Fedora-KDE-Minimal-Install-Guide)
 
-## 2. Installing KDE Plasma / Gnome Desktop Environtment
+* **Internet Connection:** Required during and after installation, as the Everything ISO only contains the core installer and fetches selected packages over the network.
 
-### Wifi Networking Support
-Since this guide is intended for desktop installation, the packages listed in this section are necessary to enable the use of the Wi-Fi module. So this step is not necessary. 
+## 1. Install Fedora 45 Minimal Base System
 
-* NetworkManager-wifi
-* wpa_supplicant
-* wireless-regdb
-* iw
-* Wifi firmware package(s) (For Intel WiFi cards: iwlegacy-firmware iwlwifi-mvm-firmware). 
+1. Boot from your Fedora Everything installation media and select **Install Fedora**.
 
-To connect to a wifi network see the following link to [Configure Wifi Connections](https://fedoraproject.org/wiki/Networking/CLI). Once connected to your wifi proceed with installing the packages for KDE in the next steps.
+2. In the Anaconda installer, select your language and proceed to the **Installation Summary** screen:
 
-Alternatively, if you have a wired NIC as well (even a USB to NIC adapter) then you can very likely complete the full guide/install and after KDE is installed, wifi may simply "just work".
+   * **Localization:** Set your timezone, keyboard layout, and language support.
 
-Note: After installing the base system, you will not have a wireless network enabled (of course, this applies to those who use WiFi during installation). There is no firmware installed, so you need to use either a wired network or USB tethering via your phone. For the Intel WiFi module, the required packages are: iwlegacy-firmware iwlwifi-mvm-firmware. After that, the WiFi connection will work!
+   * **Installation Destination:** Choose your target drive (Automatic partitioning or custom layout, with optional LUKS disk encryption).
 
-[![Fedora minimall GNOME intallation tutorial](https://img.youtube.com/vi/59GxMCNmEJs/0.jpg)](https://www.youtube.com/watch?v=59GxMCNmEJs)
+   * **Network & Hostname:** Enable your Ethernet or Wi-Fi connection and optionally set a hostname.
 
+     * *Hidden Wi-Fi Tip:* If Anaconda does not show your hidden SSID, click any visible protected Wi-Fi network, click **Cancel** on the password prompt, click **Configure** at the bottom right, enter your hidden SSID and security credentials, save, and toggle the Wi-Fi switch off and on.
 
-From here on in this guide I will assume that a given machine has a working internet connection.
+   * **Software Selection:** On the left pane, select **Custom Operating System** (or **Minimal Install**) and leave all add-ons on the right pane unchecked.
 
-### Required Packages
-The following packages can be installed issuing a single comand of:
+3. Configure your **Root Account** and create your **User Account** (check **Make this user administrator** so your user has `sudo` privileges).
 
-#### KDE Plasma
+4. Click **Begin Installation**. Once completed, reboot into the minimal TTY text console and log in.
 
-```Bash
-dnf install sddm plasma-desktop plasma-discover plasma-discover-notifier plasma-discover-packagekit plasma-discover-flatpak plasma-systemmonitor sddm-kcm kde-partitionmanager cups kde-print-manager dolphin konsole okular gwenview spectacle kate ark kcalc firefox fuse bash-completion htop fastfetch libreoffice libreoffice-kf6 @development-tools
+## 2. Automated Installation Script (`fedora-minimal.sh`)
+
+Instead of manually typing long `dnf` commands and configuring services separately for virtual machines and physical laptops, the unified `fedora-minimal.sh` script handles the entire setup interactively for **Fedora 45**.
+
+### Quick Start
+
+Download or clone the repository, make the script executable, and run it with `sudo`:
+
+```
+chmod +x fedora-minimal.sh
+sudo ./fedora-minimal.sh
+
 ```
 
-Then we need to enable sddm service and set the graphical.target as the default as follows (each line is a seperate command):
+Select **1** for **GNOME (Minimal Wayland)** or **2** for **KDE Plasma (Minimal Wayland + Plasma Login)**, and the script will automatically install the required packages, configure the display manager, and prompt for a reboot.
 
-```Bash
-sudo systemctl enable sddm.service
-sudo systemctl set-default graphical.target
-reboot
+### How the Script Works (Block-by-Block Breakdown)
+
+#### Block 1: Privilege & OS Verification
+
+```
+if [[ $EUID -ne 0 ]]; then
+   echo "Error: Please run this script as root (e.g., sudo $0)"
+   exit 1
+fi
+
+source /etc/os-release
+if [[ "${ID:-}" != "fedora" ]]; then
+    echo "Error: This script is intended exclusively for Fedora Linux."
+    exit 1
+fi
+
 ```
 
-This should reboot and load the SDDM graphical screen for logging in, then load to KDE Plasma DE.
+* **Purpose:** Uses `set -euo pipefail` at the top of the file so the script stops immediately if any command fails. Verifies that it is executed with `root` privileges and reads `/etc/os-release` to confirm the host OS is Fedora before making system changes.
 
-#### GNOME
+#### Block 2: Interactive Desktop Selection (`GNOME` vs. `KDE Plasma`)
 
+```
+case "$DE_CHOICE" in
+    1) DE_NAME="GNOME"; DM_SERVICE="gdm.service"; DE_PKGS=( ... ) ;;
+    2) DE_NAME="KDE Plasma"; DM_SERVICE="plasmalogin.service"; DE_PKGS=( ... ) ;;
+esac
 
-```Bash
-dnf install gdm gnome-shell gnome-console nautilus gnome-calculator gnome-disk-utility gnome-system-monitor cups gnome-software gnome-tweaks evince gedit file-roller firefox fuse bash-completion htop libreoffice libreoffice-gtk3 fastfetch @development-tools
 ```
 
-Then we need to enable gdm service and set the graphical.target as the default as follows (each line is a seperate command):
+* **Purpose:** Prompts you to choose between GNOME and KDE Plasma, dynamically assigning the right display manager service (`DM_SERVICE`) and desktop-specific package array (`DE_PKGS`):
 
-```Bash
-sudo systemctl enable gdm.service
-sudo systemctl set-default graphical.target
-reboot
+  * **GNOME (`gdm.service`):** Installs `gnome-shell`, `mutter`, `gnome-session-wayland-session`, `gdm`, `gnome-control-center`, `gnome-terminal`, `nautilus`, `gvfs` / `gvfs-fuse` (for archives and external/network mounts), `gnome-keyring-pam` (automatic keyring unlock on login), Wayland desktop portals (`xdg-desktop-portal-gnome` and `-gtk`), Adwaita themes, and `cantarell-fonts`.
+
+  * **KDE Plasma (`plasmalogin.service`):** Tailored for **Fedora 45**, which replaces legacy SDDM with the native Wayland **Plasma Login Manager** (`plasma-login-manager`). Includes `plasma-desktop`, `plasma-workspace`, `plasma-workspace-wayland`, `kwin-wayland`, `plasma-breeze`, `plasma-systemsettings`, `polkit-kde`, `xdg-desktop-portal-kde`, `qt6-qtwayland`, `plasma-nm` (network applet), `plasma-pa` (audio applet), `kscreen` (display scaling/multi-monitor), `konsole`, `dolphin`, and `kio-extras`.
+
+#### Block 3: System Update & Common Foundation (`COMMON_PKGS`)
+
+```
+dnf upgrade -y --refresh
+dnf install -y --setopt=install_weak_deps=False dnf5-plugins
+
+COMMON_PKGS=(
+    xdg-user-dirs
+    mesa-dri-drivers
+    mesa-libEGL
+    mesa-libGLES
+    dbus-broker
+    pipewire
+    pipewire-pulseaudio
+    pipewire-alsa
+    wireplumber
+    google-noto-sans-fonts
+    dejavu-sans-fonts
+)
+
 ```
 
+* **Purpose:** Updates existing base packages and installs `dnf5-plugins` without weak dependencies. The `COMMON_PKGS` array provides essential components needed by both desktop environments when `install_weak_deps=False` is active:
 
-### Other Packages
+  * **Graphics (`mesa-dri-drivers`, `mesa-libEGL`, `mesa-libGLES`):** Explicitly installs OpenGL ES (`libGLESv2.so.2`) and EGL libraries alongside Mesa DRI drivers. Without weak dependencies enabled, `kwin_wayland` will abort (`SIGABRT`) on startup if `libGLESv2` is missing.
 
-#### Enable RPM Fusion repository
-For detailed instructions and HowTos visit [RPM Fusion site](https://rpmfusion.org)
+  * **Audio & D-Bus (`pipewire`, `wireplumber`, `dbus-broker`):** Sets up modern PipeWire audio routing and the fast D-Bus message broker.
 
-Open terminal and paste this:
-```Bash
-sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+  * **Fonts & User Directories (`xdg-user-dirs`, `google-noto-sans-fonts`, `dejavu-sans-fonts`):** Creates standard home folders (`Desktop`, `Downloads`, etc.) on first login and prevents missing-glyph boxes in the login greeter and desktop UI.
+
+#### Block 4: Automatic Virtual Machine vs. Physical Hardware Detection
+
+```
+if systemd-detect-virt --quiet; then
+    IS_VM=true
+    ENV_PKGS=( spice-vdagent qemu-guest-agent )
+else
+    ENV_PKGS=( NetworkManager-wifi wpa_supplicant fwupd mesa-vulkan-drivers libva linux-firmware ... )
+fi
+
 ```
 
-#### Enable Flatpaks and Flathub repo
-Flatpaks are slowly becoming a standard in application distribution. To enable Flathub repository and later on install apps using Discover App, type this in Konsole. 
-```Bash
+* **Purpose:** Uses `systemd-detect-virt` to automatically adapt the installation to your target environment:
+
+  * **Inside a Virtual Machine (QEMU/KVM, VirtualBox, VMware):** Skips heavy hardware firmware (`linux-firmware`, saving \~500 MB), battery management, and Wi-Fi stacks, and instead installs `spice-vdagent` and `qemu-guest-agent` for clipboard sharing, automatic window resizing, and clean host shutdowns.
+
+  * **On Physical Hardware (Laptop/Desktop):** Installs Wi-Fi support (`NetworkManager-wifi`, `wpa_supplicant`), `linux-firmware`, `fwupd` (UEFI/BIOS firmware updates), Vulkan/VA-API hardware acceleration (`mesa-vulkan-drivers`, `libva`), plus desktop-specific power and Bluetooth tools (`power-profiles-daemon` + `bluez` for GNOME; `powerdevil` + `bluedevil` for KDE Plasma).
+
+#### Block 5: Minimal Package Installation (`install_weak_deps=False`)
+
+```
+dnf install -y --setopt=install_weak_deps=False \
+    "${COMMON_PKGS[@]}" \
+    "${DE_PKGS[@]}" \
+    "${ENV_PKGS[@]}"
+
+```
+
+* **Purpose:** Combines all three arrays into a single DNF5 transaction with `--setopt=install_weak_deps=False`. This prevents DNF from pulling in hundreds of "recommended" bloatware packages while guaranteeing that every hard runtime requirement explicitly listed in the arrays is installed.
+
+#### Block 6: Service Enablement & Graphical Boot Target
+
+```
+systemctl enable "$DM_SERVICE"
+systemctl enable NetworkManager.service
+systemctl enable dbus-broker.service
+...
+systemctl set-default graphical.target
+
+```
+
+* **Purpose:** Enables the chosen display manager (`gdm.service` or `plasmalogin.service`), activates VM guest agents (or `bluetooth.service`, `fstrim.timer`, and `power-profiles-daemon` on bare metal), switches systemd's default target from text mode (`multi-user.target`) to `graphical.target`, and offers an immediate reboot.
+
+## 3. Optional Post-Install Extras
+
+### Enable RPM Fusion (Free & Nonfree)
+
+For proprietary codecs, NVIDIA drivers, or full `ffmpeg` support, enable the RPM Fusion repositories:
+
+```
+sudo dnf install -y \
+  https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm \
+  https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+
+```
+
+### Enable Flathub (Flatpak)
+
+If you prefer managing desktop applications via Flatpak:
+
+```
+sudo dnf install -y --setopt=install_weak_deps=False flatpak
 flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+
 ```
 
-## Shell Script to Install Required Packages (Optional)
-The `fedora-minimal.sh` script in this repo can be used to install all of the required packages (does not include recommended or optional). You may execute the script as is or add your desired packages (or remove ones) to the script. The script simply checks it was run as sudo or root and then executes the `dnf install package1 package2` command from the "Required Packages" section of this guide above so you do not have to manually type all the packages to install. It does nothing else.
+### Wi-Fi Networking Note (Bare Metal)
 
-To execute the script (assuming your are in the your home directory:
+If you install Fedora Minimal over a wired connection or USB tethering and need Intel Wi-Fi firmware afterward, install the matching firmware package for your card (for example):
 
-```Bash
-sudo chmod +x fedora-minimal-plasma.sh
-sudo ./fedora-minimal-plasma.sh
+```
+sudo dnf install -y iwlwifi-mvm-firmware
+
 ```
 
-```Bash
-sudo chmod +x fedora-minimal-gnome.sh
-sudo ./fedora-minimal-gnome.sh
-```
+### Helpful DNF5 Commands
 
-This will install the packages, you will still need to execute the commands to enable SDDM, set the graphical.target and reboot. Those steps are detailed above in the [Installing KDE Plasma Desktop Environtment](https://github.com/nenadsky/linux-install/tree/main/fedora#installing-kde-plasma-desktop-environment) section of this guide. You can also add to or extend the script to install other desired packages, include/automate additonal commands, etc.
+* `dnf group list` — List all available environment and package groups.
 
-**Helpful Commands**
-* `dnf grouplist` (Lists all available groups to install)
-* `dnf groupinfo "group name"` (Lists all the packages and groups contained within a group. Replace `group name` with the actual group name)
-* `dnf search keyword` (Replace `keyword` with the package name, word or short phrase to search for. This is used to find packages in `dnf`)
-* `df -h` (Lists all file systems)
-* `dnf erase <pkg_name> --noautoremove` (Remove single package without removing its dependencies)
+* `dnf group info "<group-name>"` — Inspect mandatory, default, and optional packages inside a group.
 
-## Final Thoughts
-This guide should provide a solid foundation for a lean, minimalistic Fedora KDE and GNOME install. This guide can also be called installing Fedora the Arch way :) BIG thanks to [Zer0CoolX](https://github.com/Zer0CoolX) for his work. His [repo and script](https://github.com/Zer0CoolX/Fedora-KDE-Minimal-Install-Guide) are the foundation for mine adjustments to the script.
+* `dnf search <keyword>` — Search repositories for a package.
+
+* `sudo dnf remove <pkg_name> --noautoremove` — Remove a specific package without removing other dependencies.
