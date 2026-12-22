@@ -11,7 +11,7 @@ If you are installing Fedora Linux on a physical machine, ensure that all import
 
 Watch the step-by-step installation walkthrough demonstrating the minimal Fedora setup and desktop installation process:
 
-\[!\[Fedora minimall GNOME intallation tutorial\](https://img.youtube.com/vi/[Bxa8b8QSBVU](https://youtu.be/Bxa8b8QSBVU)/0.jpg)\](https://youtu.be/Bxa8b8QSBVU?si=a1Vaqx5g6yNfGwev)
+[![Fedora minimall GNOME intallation tutorial](https://img.youtube.com/vi/Bxa8b8QSBVU](https://youtu.be/Bxa8b8QSBVU)/0.jpg)](https://www.youtube.com/watch?v=Bxa8b8QSBVU)
 
 ## Resources & Requirements
 
