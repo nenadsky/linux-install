@@ -46,9 +46,9 @@ Watch the step-by-step installation walkthrough demonstrating the minimal Fedora
 
 4. Click **Begin Installation**. Once completed, reboot into the minimal TTY text console and log in.
 
-## 2. Automated Installation Script (`fedora-minimal.sh`)
+## 2. Automated Installation Script (`fedora-min-install.sh`)
 
-Instead of manually typing long `dnf` commands and configuring services separately for virtual machines and physical laptops, the unified `fedora-minimal.sh` script handles the entire setup interactively for **Fedora 45**.
+Instead of manually typing long `dnf` commands and configuring services separately for virtual machines and physical laptops, the unified `fedora-min-install.sh` script handles the entire setup interactively for **Fedora 45**.
 
 ### Quick Start
 
