@@ -55,8 +55,8 @@ Instead of manually typing long `dnf` commands and configuring services separate
 Download or clone the repository, make the script executable, and run it with `sudo`:
 
 ```
-chmod +x fedora-minimal.sh
-sudo ./fedora-minimal.sh
+chmod +x fedora-min-install.sh
+sudo ./fedora-min-install.sh
 
 ```
 
